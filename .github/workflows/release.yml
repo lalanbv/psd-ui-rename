@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
 
+# 取得發佈權後才讀取上一版，避免相鄰推送同時選中同一版號。
+concurrency:
+  group: publish-skill
+  queue: max
+
 permissions:
   contents: write
 
@@ -16,6 +21,8 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" > "$RUNNER_TEMP/source.tar.gz"
           tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1
+      - name: 測試發佈與重試規則
+        run: python3 .github/test_release.py
       - name: 打包並檢查技能
         run: |
           mkdir psd-ui-rename
@@ -28,8 +35,4 @@ jobs:
       - name: 發佈此版本
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="v1.0.${GITHUB_RUN_NUMBER}"
-          gh release create "$tag" psd-ui-rename-macos-arm64.zip \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "psd-ui-rename $tag" \
-            --notes "$(jq -r .head_commit.message "$GITHUB_EVENT_PATH")"
+        run: python3 .github/release.py

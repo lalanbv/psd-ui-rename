@@ -31,5 +31,5 @@ jobs:
         run: |
           tag="v1.0.${GITHUB_RUN_NUMBER}"
           gh release create "$tag" psd-ui-rename-macos-arm64.zip \
-            --target "$GITHUB_SHA" --title "psd-ui-rename $tag" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "psd-ui-rename $tag" \
             --notes "$(jq -r .head_commit.message "$GITHUB_EVENT_PATH")"

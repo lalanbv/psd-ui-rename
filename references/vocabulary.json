@@ -1,0 +1,13 @@
+{
+  "aliases": {
+    "玩家": "Player", "玩家頭像": "PlayerAvatar", "PlayerHead": "PlayerAvatar",
+    "金幣": "Gold", "GoldCoin": "Gold", "鑽石": "Diamond",
+    "購買": "Purchase", "Buy": "Purchase", "領取獎勵": "ClaimReward",
+    "背包": "Inventory", "裝備": "Equipment", "確認": "Confirm", "取消": "Cancel"
+  },
+  "prefix": {"bt":"Btn","ipt":"Input","sld":"Slider","panel":"Panel","txt":"Txt","tg":"Tog","sv":"Scroll","dpd":"Dropdown"},
+  "childPaths": {"sv":"Viewport/Content"},
+  "independentImages": {},
+  "lockedIds": [],
+  "lockedNames": []
+}

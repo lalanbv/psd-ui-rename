@@ -1,0 +1,4 @@
+interface:
+  display_name: "PSD 智能命名與驗證"
+  short_description: "依畫面、原生文字與專案規範改名 PSD 副本，驗證原稿及 Unity 預製體"
+  default_prompt: "使用 $psd-ui-rename 整理這份 PSD 的圖層名稱，保留原稿，產出改名副本和驗證報告。"

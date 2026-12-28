@@ -1,0 +1,30 @@
+name: Publish skill
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: 打包並檢查技能
+        run: |
+          git archive --format=zip --prefix=psd-ui-rename/ -o psd-ui-rename-macos-arm64.zip HEAD -- SKILL.md agents bin references scripts
+          unzip -q psd-ui-rename-macos-arm64.zip -d "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/psd-ui-rename"
+          test -x bin/*
+          python3 scripts/rename.py --help
+      - name: 發佈此版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" psd-ui-rename-macos-arm64.zip \
+            --target "$GITHUB_SHA" --title "psd-ui-rename $tag" \
+            --notes "$(git log -1 --format=%B)"

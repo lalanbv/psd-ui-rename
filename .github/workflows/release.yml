@@ -10,12 +10,17 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
+      - name: 取得本次推送的原始碼
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" > "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1
       - name: 打包並檢查技能
         run: |
-          git archive --format=zip --prefix=psd-ui-rename/ -o psd-ui-rename-macos-arm64.zip HEAD -- SKILL.md agents bin references scripts
+          mkdir psd-ui-rename
+          cp -R SKILL.md agents bin references scripts psd-ui-rename/
+          zip -qr psd-ui-rename-macos-arm64.zip psd-ui-rename
           unzip -q psd-ui-rename-macos-arm64.zip -d "$RUNNER_TEMP"
           cd "$RUNNER_TEMP/psd-ui-rename"
           test -x bin/*
@@ -27,4 +32,4 @@ jobs:
           tag="v1.0.${GITHUB_RUN_NUMBER}"
           gh release create "$tag" psd-ui-rename-macos-arm64.zip \
             --target "$GITHUB_SHA" --title "psd-ui-rename $tag" \
-            --notes "$(git log -1 --format=%B)"
+            --notes "$(jq -r .head_commit.message "$GITHUB_EVENT_PATH")"

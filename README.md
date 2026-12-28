@@ -4,9 +4,11 @@
 
 例如，專案已確認「預報」分頁指的是天氣預報，可以將 `ForecastTab.bt` 改為 `WeatherForecastTab.bt`。你只需提供核心名稱 `WeatherForecastTab`，工具會保留按鈕標籤 `.bt`，並在報告中記錄改名依據。
 
-[下載 v1.0 安裝包（macOS arm64）](https://github.com/lalanbv/psd-ui-rename/raw/refs/heads/main/psd-ui-rename-v1.0-macos-arm64.zip) · [技能說明](SKILL.md) · [UI 通用命名規範](references/ui-naming-standard.md) · [PSD 改名規範](references/psd-rename-standard.md)
+[下載最新版安裝包（macOS arm64）](https://github.com/lalanbv/psd-ui-rename/releases/latest/download/psd-ui-rename-macos-arm64.zip) · [技能說明](SKILL.md) · [UI 通用命名規範](references/ui-naming-standard.md) · [PSD 改名規範](references/psd-rename-standard.md)
 
 ## 安裝
+
+每次推送到 `main` 時，GitHub Actions（自動化工作流程）會建立一個新版本。請從 [Releases（版本發佈頁）](https://github.com/lalanbv/psd-ui-rename/releases) 下載所需版本的 `psd-ui-rename-macos-arm64.zip`。倉庫內不存放壓縮包。
 
 需要 Python 3.9 以上版本。隨附的執行檔適用於搭載 Apple Silicon（蘋果晶片）的 Mac。其他平台需自行準備同版本的原生執行檔，並在每一步用 `--binary` 指定路徑。
 
